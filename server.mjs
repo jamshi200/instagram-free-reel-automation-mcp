@@ -111,7 +111,7 @@ async function serve() {
     catch { send({id:null,error:{code:-32700,message:'Parse error'}}); continue }
     if(req?.id===undefined) continue
     const {id,method,params} = req
-    if(method==='initialize') send({id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'instagram-reels-mcp',version:'0.1.0'}}})
+    if(method==='initialize') send({id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'instagram-free-reel-automation-mcp',version:'0.1.0'}}})
     else if(method==='ping') send({id,result:{}})
     else if(method==='tools/list') send({id,result:{tools}})
     else if(method==='tools/call') {

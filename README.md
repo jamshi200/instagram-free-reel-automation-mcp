@@ -1,19 +1,21 @@
-# Instagram Reels MCP
+# Instagram Free Reel Automation MCP
 
-A free, self-hosted **Instagram Reels scheduler for MCP clients**. Ask a local assistant to prepare a caption and a posting time. Review the exact draft in your terminal, then let a Node.js worker publish through Meta's Instagram API and verify the resulting Reel.
+A free, self-hosted **Instagram MCP server** for Reel scheduling. This Instagram automation tool uses Node.js and SQLite. Ask a local assistant to prepare a caption and a posting time. Review the exact draft in your terminal, then let a Node.js worker publish through Meta's Instagram API and verify the resulting Reel.
 
-[Interactive guide](https://jamshi200.github.io/instagram-reels-mcp/) · [Meta API reference](https://www.postman.com/meta/instagram/collection/6yqw8pt/instagram-api) · [MCP specification](https://modelcontextprotocol.io/specification/2025-06-18)
+[Interactive guide](https://jamshi200.github.io/instagram-free-reel-automation-mcp/) · [Meta API reference](https://www.postman.com/meta/instagram/collection/6yqw8pt/instagram-api) · [MCP specification](https://modelcontextprotocol.io/specification/2025-06-18)
 
 **Experimental v0.1 • MIT • Node.js 24 • SQLite • zero npm dependencies**  
 The default queue is offline. This release was tested locally without posting to Instagram. Standard Reels only. Trial parameters are rejected.
 
 ## How do I try it for free?
 
+Upgrading from instagram-reels-mcp? The private state directory keeps its original name to preserve your queue. Update the Git remote and any local paths you moved.
+
 Install [Node.js 24](https://nodejs.org/), then run:
 
 ~~~sh
-git clone https://github.com/jamshi200/instagram-reels-mcp.git
-cd instagram-reels-mcp
+git clone https://github.com/jamshi200/instagram-free-reel-automation-mcp.git
+cd instagram-free-reel-automation-mcp
 node --test server.test.mjs
 node server.mjs check
 ~~~
