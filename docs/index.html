@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram Reels MCP — Free self-hosted Reel scheduler</title>
+<meta name="description" content="Schedule Instagram Reels with Node.js, SQLite and Meta’s API. Try the free MCP draft builder, review approvals and learn how to verify a published Reel.">
+<link rel="canonical" href="https://jamshi200.github.io/instagram-reels-mcp/">
+<meta property="og:url" content="https://jamshi200.github.io/instagram-reels-mcp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Instagram Reels MCP • Free Reel automation">
+<meta property="og:description" content="Build a draft locally. Approve it in your terminal. Verify the published Reel through Meta.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Instagram Reels MCP","codeRepository":"https://github.com/jamshi200/instagram-reels-mcp","url":"https://jamshi200.github.io/instagram-reels-mcp/","programmingLanguage":"JavaScript","runtimePlatform":"Node.js 24","license":"https://opensource.org/license/mit","description":"Self-hosted Instagram Reels scheduling with MCP and SQLite."}</script>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 5%;background:#faf8f0;color:#19291d;font:18px/1.55 system-ui}
+nav,footer{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid #bbc5b6}a{color:inherit;text-underline-offset:5px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:80px 0}
+h1{font-size:clamp(48px,6.3vw,86px);letter-spacing:-.065em;line-height:.99;margin:24px 0}h2{line-height:1.2;letter-spacing:-.035em}small,label,output{font: bold 13px monospace;letter-spacing:.05em}
+form{background:#193427;color:white;padding:30px;border-radius:22px;box-shadow:7px 7px #bdd788;min-width:0}form h2{margin-top:0}input,textarea,button,.cta{font:inherit;border:0;border-radius:9px;padding:12px;display:block;width:100%;margin:6px 0 18px}
+button,.cta{background:#cefa80;color:#122716;font-weight:bold;cursor:pointer}.cta{display:inline-block;width:auto;padding:13px 20px;text-decoration:none}button:hover,.cta:hover{background:#a8e64a}
+pre{font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#dbffab}
+article{border-top:1px solid #bbc5b6;padding:16px 0}article p{max-width:74ch}footer{font-size:15px}
+@media(max-width:800px){main{display:block;padding:36px 0}form{margin-top:26px;padding:22px}nav{font-size:15px}}
+</style>
+<nav><b>▶ &nbsp; Reels MCP</b><a href="https://github.com/jamshi200/instagram-reels-mcp">GitHub ↗</a></nav>
+<main><section><small>OPEN SOURCE &nbsp; / &nbsp; NODE.JS 24</small>
+<h1>Instagram<br>Reels MCP</h1>
+<p>Schedule original Reels from your own computer. Draft with an AI assistant, approve in your terminal and verify the result through Meta’s Instagram API.</p>
+<a class="cta" href="https://github.com/jamshi200/instagram-reels-mcp#how-do-i-try-it-for-free">Run the free demo →</a>
+<p><small>MIT LICENSE &nbsp; · &nbsp; OFFLINE BY DEFAULT</small></p></section>
+<form id="builder"><h2>Try a draft</h2>
+<label for="caption">CAPTION</label><textarea id="caption" required maxlength="2200" rows="2">The city before sunrise. #StreetPhotography</textarea>
+<label for="when">YOUR LOCAL TIME</label><input id="when" type="datetime-local" required>
+<button>Build MCP arguments →</button>
+<output id="status" aria-live="polite"></output><pre id="preview"></pre>
+<small>Browser only. Nothing is sent or scheduled.</small></form></main>
+<article><h2>How do I automate Instagram Reels?</h2><p>Connect a local MCP client such as Codex to the Node.js server. Use reels_draft to save a public MP4 URL, caption and UTC time. Review the draft and approve it locally. An awake worker publishes approved jobs and checks the permalink. Use reels_status to see the result.</p></article>
+<article><h2>Can I try it without an Instagram account?</h2><p>Yes. The offline queue simulates delivery for free. Live posting requires a professional account, Meta authorization and hosted video. Hosting or AI clients may cost extra. Live publishing is experimental.</p></article>
+<article><h2>What happens if a request times out?</h2><p>The worker flags the job for review. Check Instagram before trying again. The same video URL cannot be queued twice in the same account database.</p></article>
+<article><h2>Does this run inside ChatGPT?</h2><p>This version uses local MCP over stdio. Cloud ChatGPT needs a separate authenticated remote service. This page only builds sample arguments.</p></article>
+<footer><a href="https://github.com/jamshi200/instagram-reels-mcp#readme">Setup guide</a><a href="https://github.com/jamshi200/instagram-reels-mcp/blob/main/server.mjs">Source code</a><a href="https://www.postman.com/meta/instagram/collection/6yqw8pt/instagram-api">Meta API</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+const next=new Date(Date.now()+3600000)
+el('when').value=new Date(+next-next.getTimezoneOffset()*60000).toISOString().slice(0,16)
+function build(){
+ const date=new Date(el('when').value)
+ el('preview').textContent=''
+ if(!(date>Date.now())){el('status').textContent='Choose a future time.';return}
+ el('status').textContent='reels_draft • '+date.toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'})
+ el('preview').textContent=JSON.stringify({url:'https://example.org/reel.mp4',caption:el('caption').value,at:date.toISOString().replace('.000Z','Z'),ai:false},null,2)
+}
+el('builder').onsubmit=e=>{e.preventDefault();build()}
+build()
+</script></html>
